@@ -1,0 +1,1175 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Soustraction de deux nombres décimaux relatifs</title>
+  <style>
+    :root {
+      --bg-app: #f1f5f9;
+      --bg-card: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border: #cbd5e1;
+      --blue: #2563eb;
+      --blue-light: #dbeafe;
+      --red: #dc2626;
+      --red-light: #fee2e2;
+      --green: #059669;
+      --green-light: #d1fae5;
+      --amber: #d97706;
+      --amber-light: #fef3c7;
+      --purple: #7c3aed;
+      --purple-light: #ede9fe;
+      --shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100vh;
+      overflow: hidden;
+      background-color: var(--bg-app);
+      color: var(--text-main);
+    }
+
+    .app-shell {
+      display: grid;
+      grid-template-rows: 54px 154px 1fr 172px;
+      gap: 10px;
+      height: 100vh;
+      padding: 10px 14px;
+      max-width: 1600px;
+      margin: 0 auto;
+    }
+
+    /* 1. En-tête */
+    header {
+      background: var(--bg-card);
+      border-radius: 10px;
+      padding: 0 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+
+    header h1 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    /* 2. Zone de contrôle et écriture mathématique */
+    .controls-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1.45fr;
+      gap: 10px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border-radius: 10px;
+      padding: 10px 14px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .num-input-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 4px 0;
+    }
+
+    input[type="number"] {
+      width: 122px;
+      font-size: 1.3rem;
+      font-weight: 700;
+      text-align: center;
+      padding: 4px 8px;
+      border-radius: 8px;
+      border: 2px solid var(--border);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input[type="number"]:focus {
+      border-color: var(--blue);
+    }
+
+    input[type="range"] {
+      width: 100%;
+      cursor: pointer;
+      accent-color: var(--blue);
+    }
+
+    .presets {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 7px;
+      padding: 6px 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-sm {
+      padding: 3px 8px;
+      font-size: 0.78rem;
+      background: #e2e8f0;
+      color: var(--text-main);
+    }
+
+    .btn-sm:hover {
+      background: #cbd5e1;
+    }
+
+    .btn-primary {
+      background: var(--blue);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: #1d4ed8;
+    }
+
+    .btn-purple {
+      background: var(--purple);
+      color: white;
+    }
+
+    .btn-purple:hover {
+      background: #6d28d9;
+    }
+
+    .btn-amber {
+      background: var(--amber);
+      color: white;
+    }
+
+    .btn-amber:hover {
+      background: #b45309;
+    }
+
+    .btn-green {
+      background: var(--green);
+      color: white;
+    }
+
+    .btn-green:hover {
+      background: #047857;
+    }
+
+    .btn-outline {
+      background: white;
+      border: 1.5px solid var(--border);
+      color: var(--text-main);
+    }
+
+    .btn-outline:hover {
+      background: #f8fafc;
+    }
+
+    /* Carte Calcul / Transformation / Résultat */
+    .equation-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      background: #f8fafc;
+      border-radius: 8px;
+      padding: 6px 10px;
+      border: 1.5px dashed #94a3b8;
+    }
+
+    .equation-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 1.38rem;
+      font-weight: 800;
+    }
+
+    .transform-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 1.18rem;
+      font-weight: 700;
+      min-height: 28px;
+    }
+
+    .transform-hidden {
+      color: var(--purple);
+      background: var(--purple-light);
+      padding: 2px 10px;
+      border-radius: 6px;
+      font-size: 0.9rem;
+    }
+
+    .val-pos { color: var(--blue); }
+    .val-neg { color: var(--red); }
+    .val-zero { color: var(--text-main); }
+
+    .result-mask {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 96px;
+      padding: 1px 10px;
+      border-radius: 7px;
+      background: #e2e8f0;
+      color: #475569;
+      font-size: 1.15rem;
+      border: 2px solid #94a3b8;
+      user-select: none;
+    }
+
+    .result-revealed {
+      background: var(--green-light);
+      border-color: var(--green);
+    }
+
+    .calc-actions {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+    }
+
+    /* 3. Zone centrale : Droite graduée animée */
+    .canvas-card {
+      background: var(--bg-card);
+      border-radius: 10px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .canvas-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 16px;
+      border-bottom: 1px solid #e2e8f0;
+      background: #f8fafc;
+    }
+
+    .legend {
+      display: flex;
+      gap: 16px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+    }
+
+    .step-badge {
+      font-size: 0.9rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 20px;
+      background: var(--purple-light);
+      color: var(--purple);
+    }
+
+    #numberLineCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* 4. Zone inférieure : Formulation souple de la règle par les élèves */
+    .rule-builder {
+      background: var(--bg-card);
+      border-radius: 10px;
+      padding: 10px 16px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: 270px 1fr;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .rule-intro {
+      border-right: 2px solid #e2e8f0;
+      padding-right: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .rule-intro h2 {
+      font-size: 1rem;
+      color: var(--purple);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .rule-intro p {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+
+    .rule-workspace {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .rule-tabs {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .tab-group {
+      display: flex;
+      gap: 6px;
+    }
+
+    .tab-btn {
+      padding: 5px 12px;
+      border-radius: 6px;
+      border: 1.5px solid var(--border);
+      background: #f8fafc;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--text-main);
+      color: white;
+      border-color: var(--text-main);
+    }
+
+    .sentence-frame {
+      background: #f5f3ff;
+      border: 1.5px solid #c4b5fd;
+      border-radius: 8px;
+      padding: 9px 14px;
+      font-size: 1rem;
+      line-height: 1.6;
+      color: var(--text-main);
+    }
+
+    select.blank {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--purple);
+      background: white;
+      border: 1.5px solid var(--purple);
+      border-radius: 6px;
+      padding: 2px 6px;
+      cursor: pointer;
+      outline: none;
+    }
+
+    select.blank.correct {
+      background: var(--green-light);
+      border-color: var(--green);
+      color: var(--green);
+    }
+
+    select.blank.wrong {
+      background: var(--red-light);
+      border-color: var(--red);
+      color: var(--red);
+    }
+
+    input.free-rule {
+      width: 100%;
+      padding: 7px 10px;
+      border-radius: 7px;
+      border: 1.5px solid #c4b5fd;
+      font-size: 0.95rem;
+      outline: none;
+      background: white;
+    }
+
+    input.free-rule:focus {
+      border-color: var(--purple);
+    }
+
+    .feedback-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    #ruleFeedback {
+      color: var(--green);
+    }
+  </style>
+</head>
+<body>
+
+<div class="app-shell">
+  <!-- 1. En-tête -->
+  <header>
+    <h1>✂️ Soustraction de deux nombres décimaux relatifs</h1>
+    <div class="header-actions">
+      <button class="btn btn-outline" id="btnRandomSubNeg" title="Exemples avec soustraction d'un négatif">🎲 Soustraire (−)</button>
+      <button class="btn btn-outline" id="btnRandomSubPos" title="Exemples avec soustraction d'un positif">🎲 Soustraire (+)</button>
+      <button class="btn btn-primary" id="btnReplay">▶ Rejouer l'animation</button>
+    </div>
+  </header>
+
+  <!-- 2. Choix des nombres et Transformation en addition -->
+  <section class="controls-grid">
+    <!-- Nombre 1 -->
+    <div class="card">
+      <div class="card-title">
+        <span>1<sup>er</sup> nombre relatif ($a$)</span>
+        <span id="badgeA" class="val-pos">Positif (+)</span>
+      </div>
+      <div class="num-input-row">
+        <input type="number" id="inputA" min="-100" max="100" step="0.01" value="4.5" />
+        <input type="range" id="sliderA" min="-100" max="100" step="0.01" value="4.5" />
+      </div>
+      <div class="presets">
+        <button class="btn btn-sm" onclick="setVal('A', -12.5)">-12,5</button>
+        <button class="btn btn-sm" onclick="setVal('A', -3.2)">-3,2</button>
+        <button class="btn btn-sm" onclick="setVal('A', 4.5)">+4,5</button>
+        <button class="btn btn-sm" onclick="setVal('A', 14.25)">+14,25</button>
+      </div>
+    </div>
+
+    <!-- Nombre 2 -->
+    <div class="card">
+      <div class="card-title">
+        <span>Nombre à soustraire ($b$)</span>
+        <span id="badgeB" class="val-neg">Négatif (−)</span>
+      </div>
+      <div class="num-input-row">
+        <input type="number" id="inputB" min="-100" max="100" step="0.01" value="-7.25" />
+        <input type="range" id="sliderB" min="-100" max="100" step="0.01" value="-7.25" />
+      </div>
+      <div class="presets">
+        <button class="btn btn-sm" onclick="setVal('B', -7.25)">-7,25</button>
+        <button class="btn btn-sm" onclick="setVal('B', -2.5)">-2,5</button>
+        <button class="btn-sm" onclick="setVal('B', 3.4)">+3,4</button>
+        <button class="btn btn-sm" onclick="setVal('B', 9.8)">+9,8</button>
+      </div>
+    </div>
+
+    <!-- Écriture Soustraction -> Addition -> Résultat -->
+    <div class="card">
+      <div class="card-title">
+        <span>Transformation en addition</span>
+        <span style="font-size:0.75rem; color:#64748b;">a − b = a + (−b)</span>
+      </div>
+      <div class="equation-stack">
+        <div class="equation-row">
+          <span id="dispA" class="val-pos">(+4,5)</span>
+          <span>−</span>
+          <span id="dispB" class="val-neg">(−7,25)</span>
+          <span>=</span>
+          <span id="dispResult" class="result-mask">? (Masqué)</span>
+        </div>
+        <div class="transform-row" id="transformRow">
+          <span class="transform-hidden" id="transformPlaceholder">Étape 1 : Transformez la soustraction en addition de l'opposé</span>
+          <span id="transformFormula" style="display:none;">
+            <span id="tA" class="val-pos">(+4,5)</span>
+            <span style="color:#7c3aed; font-weight:900;"> + </span>
+            <span id="tOppB" class="val-pos">(+7,25)</span>
+          </span>
+        </div>
+      </div>
+      <div class="calc-actions">
+        <button class="btn btn-purple" id="btnTransform">🔄 1. Transformer en addition</button>
+        <button class="btn btn-amber" id="btnToggleResult">👁️ 2. Afficher la réponse</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Animation sur l'axe gradué -->
+  <section class="canvas-card">
+    <div class="canvas-topbar">
+      <div class="legend">
+        <div class="legend-item"><span class="dot" style="background:#2563eb;"></span> Sens positif (+) : vers la droite →</div>
+        <div class="legend-item"><span class="dot" style="background:#dc2626;"></span> Sens négatif (−) : vers la gauche ←</div>
+        <div class="legend-item"><span class="dot" style="background:#7c3aed;"></span> Retournement vers l'opposé (−b)</div>
+        <div class="legend-item"><span class="dot" style="background:#059669;"></span> Arrivée (Résultat)</div>
+      </div>
+      <div class="step-badge" id="animStatus">Prêt pour l'animation</div>
+    </div>
+    <canvas id="numberLineCanvas"></canvas>
+  </section>
+
+  <!-- 4. Espace Élèves : Formulation souple de la règle -->
+  <section class="rule-builder">
+    <div class="rule-intro">
+      <h2>💡 À vous de formuler la règle !</h2>
+      <p>Observez comment soustraire un nombre revient à <strong>additionner son opposé</strong>, puis complétez ou rédigez la règle.</p>
+    </div>
+
+    <div class="rule-workspace">
+      <div class="rule-tabs">
+        <div class="tab-group">
+          <button class="tab-btn active" id="tabGuided" onclick="switchRuleTab('guided')">Phrase guidée (choix souple)</button>
+          <button class="tab-btn" id="tabFree" onclick="switchRuleTab('free')">Formulation libre des élèves</button>
+        </div>
+        <button class="btn btn-green btn-sm" onclick="checkRule()">✔ Vérifier la règle</button>
+      </div>
+
+      <!-- Onglet 1 : Phrase guidée -->
+      <div class="sentence-frame" id="frameGuided">
+        Pour <strong>soustraire</strong> un nombre relatif, on
+        <select class="blank" id="r1">
+          <option value="">-- choisir --</option>
+          <option value="ok">additionne</option>
+          <option value="no1">soustrait</option>
+          <option value="no2">multiplie</option>
+        </select>
+        son
+        <select class="blank" id="r2">
+          <option value="">-- choisir --</option>
+          <option value="ok">opposé</option>
+          <option value="no1">inverse</option>
+          <option value="no2">double</option>
+        </select>
+        : &nbsp;
+        <span id="liveRuleExample" style="font-weight:700; color:#4c1d95;">(+4,5) − (−7,25) = (+4,5) + (+7,25)</span>.
+      </div>
+
+      <!-- Onglet 2 : Formulation libre -->
+      <div class="sentence-frame" id="frameFree" style="display:none;">
+        <input
+          type="text"
+          class="free-rule"
+          id="freeRuleInput"
+          placeholder="Ex. : Soustraire un nombre relatif, c'est ajouter son opposé..."
+        />
+      </div>
+
+      <div class="feedback-line">
+        <span id="ruleFeedback"></span>
+        <span style="font-size:0.78rem; color:#64748b;">Astuce : Cliquez d'abord sur « 1. Transformer en addition » pour voir le basculement sur l'axe.</span>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+  // --- État de l'application ---
+  let valA = 4.5;
+  let valB = -7.25;
+  let isTransformed = false;
+  let isRevealed = false;
+  let currentTab = 'guided';
+
+  // État de l'animation :
+  // 0.0 -> 1.0 : Placement de a depuis 0
+  // 1.0 -> 1.6 : Apparition de b en pointillés et début du retournement vers -b
+  // 1.6 -> 2.6 : Déplacement final de a avec l'opposé (-b)
+  let animProgress = 0;
+  let animRequestId = null;
+  let lastTimestamp = null;
+
+  // Éléments DOM
+  const inputA = document.getElementById('inputA');
+  const sliderA = document.getElementById('sliderA');
+  const inputB = document.getElementById('inputB');
+  const sliderB = document.getElementById('sliderB');
+
+  const dispA = document.getElementById('dispA');
+  const dispB = document.getElementById('dispB');
+  const dispResult = document.getElementById('dispResult');
+  const badgeA = document.getElementById('badgeA');
+  const badgeB = document.getElementById('badgeB');
+
+  const transformPlaceholder = document.getElementById('transformPlaceholder');
+  const transformFormula = document.getElementById('transformFormula');
+  const tA = document.getElementById('tA');
+  const tOppB = document.getElementById('tOppB');
+
+  const btnTransform = document.getElementById('btnTransform');
+  const btnToggleResult = document.getElementById('btnToggleResult');
+  const animStatus = document.getElementById('animStatus');
+  const liveRuleExample = document.getElementById('liveRuleExample');
+
+  const canvas = document.getElementById('numberLineCanvas');
+  const ctx = canvas.getContext('2d');
+
+  // --- Formatage français ---
+  function formatSigned(n, withParens = true) {
+    const rounded = Math.round(n * 100) / 100;
+    const str = Math.abs(rounded).toLocaleString('fr-FR', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+    if (rounded > 0) return withParens ? `(+${str})` : `+${str}`;
+    if (rounded < 0) return withParens ? `(−${str})` : `−${str}`;
+    return withParens ? `(0)` : `0`;
+  }
+
+  function clamp(val) {
+    if (isNaN(val)) return 0;
+    return Math.max(-100, Math.min(100, Math.round(val * 100) / 100));
+  }
+
+  // --- Mise à jour des valeurs ---
+  function updateValues(newA, newB, triggerAnim = true) {
+    valA = clamp(newA);
+    valB = clamp(newB);
+    const oppB = Math.round((-valB) * 100) / 100;
+
+    inputA.value = valA;
+    sliderA.value = valA;
+    inputB.value = valB;
+    sliderB.value = valB;
+
+    updateBadge(badgeA, valA);
+    updateBadge(badgeB, valB);
+
+    dispA.textContent = formatSigned(valA, true);
+    dispA.className = valA > 0 ? 'val-pos' : (valA < 0 ? 'val-neg' : 'val-zero');
+
+    dispB.textContent = formatSigned(valB, true);
+    dispB.className = valB > 0 ? 'val-pos' : (valB < 0 ? 'val-neg' : 'val-zero');
+
+    tA.textContent = formatSigned(valA, true);
+    tA.className = valA > 0 ? 'val-pos' : (valA < 0 ? 'val-neg' : 'val-zero');
+
+    tOppB.textContent = formatSigned(oppB, true);
+    tOppB.className = oppB > 0 ? 'val-pos' : (oppB < 0 ? 'val-neg' : 'val-zero');
+
+    liveRuleExample.textContent = `${formatSigned(valA, true)} − ${formatSigned(valB, true)} = ${formatSigned(valA, true)} + ${formatSigned(oppB, true)}`;
+
+    setTransformed(false);
+    setRevealed(false);
+
+    if (triggerAnim) {
+      startAnimation(1.0);
+    } else {
+      animProgress = 2.6;
+      drawScene();
+    }
+  }
+
+  function updateBadge(el, v) {
+    if (v > 0) {
+      el.textContent = 'Positif (+)';
+      el.className = 'val-pos';
+    } else if (v < 0) {
+      el.textContent = 'Négatif (−)';
+      el.className = 'val-neg';
+    } else {
+      el.textContent = 'Nul (0)';
+      el.className = 'val-zero';
+    }
+  }
+
+  function setVal(which, v) {
+    if (which === 'A') updateValues(v, valB, true);
+    else updateValues(valA, v, true);
+  }
+
+  function setTransformed(state) {
+    isTransformed = state;
+    if (isTransformed) {
+      transformPlaceholder.style.display = 'none';
+      transformFormula.style.display = 'inline';
+      btnTransform.textContent = '✓ Addition affichée';
+    } else {
+      transformPlaceholder.style.display = 'inline';
+      transformFormula.style.display = 'none';
+      btnTransform.innerHTML = '🔄 1. Transformer en addition';
+    }
+    drawScene();
+  }
+
+  function setRevealed(state) {
+    isRevealed = state;
+    const sum = Math.round((valA - valB) * 100) / 100;
+    if (isRevealed) {
+      if (!isTransformed) setTransformed(true);
+      dispResult.textContent = formatSigned(sum, false);
+      dispResult.className = 'result-mask result-revealed ' + (sum > 0 ? 'val-pos' : (sum < 0 ? 'val-neg' : 'val-zero'));
+      btnToggleResult.innerHTML = '🙈 Masquer la réponse';
+    } else {
+      dispResult.textContent = '? (Masqué)';
+      dispResult.className = 'result-mask';
+      btnToggleResult.innerHTML = '👁️ 2. Afficher la réponse';
+    }
+    drawScene();
+  }
+
+  // --- Écouteurs ---
+  inputA.addEventListener('change', () => updateValues(parseFloat(inputA.value), valB, true));
+  sliderA.addEventListener('input', () => updateValues(parseFloat(sliderA.value), valB, false));
+  sliderA.addEventListener('change', () => startAnimation(2.6));
+
+  inputB.addEventListener('change', () => updateValues(valA, parseFloat(inputB.value), true));
+  sliderB.addEventListener('input', () => updateValues(valA, parseFloat(sliderB.value), false));
+  sliderB.addEventListener('change', () => startAnimation(2.6));
+
+  btnTransform.addEventListener('click', () => {
+    setTransformed(true);
+    // Joue l'animation de retournement et du second déplacement
+    animProgress = 1.0;
+    lastTimestamp = null;
+    if (animRequestId) cancelAnimationFrame(animRequestId);
+    animRequestId = requestAnimationFrame(stepAnimation);
+  });
+
+  btnToggleResult.addEventListener('click', () => setRevealed(!isRevealed));
+
+  document.getElementById('btnReplay').addEventListener('click', () => {
+    setTransformed(false);
+    setRevealed(false);
+    startAnimation(2.6);
+  });
+
+  document.getElementById('btnRandomSubNeg').addEventListener('click', () => {
+    const a = Math.round((Math.random() * 60 - 30) * 10) / 10;
+    const b = -Math.round((Math.random() * 35 + 1) * 10) / 10;
+    updateValues(a, b, true);
+  });
+
+  document.getElementById('btnRandomSubPos').addEventListener('click', () => {
+    const a = Math.round((Math.random() * 60 - 30) * 10) / 10;
+    const b = Math.round((Math.random() * 35 + 1) * 10) / 10;
+    updateValues(a, b, true);
+  });
+
+  // --- Animation ---
+  let targetProgress = 2.6;
+
+  function startAnimation(maxP = 2.6) {
+    targetProgress = maxP;
+    if (animRequestId) cancelAnimationFrame(animRequestId);
+    animProgress = 0;
+    lastTimestamp = null;
+    animRequestId = requestAnimationFrame(stepAnimation);
+  }
+
+  function stepAnimation(timestamp) {
+    if (!lastTimestamp) lastTimestamp = timestamp;
+    const dt = (timestamp - lastTimestamp) / 1000;
+    lastTimestamp = timestamp;
+
+    animProgress += dt * 1.15;
+    const oppB = Math.round((-valB) * 100) / 100;
+
+    if (animProgress < 1.0) {
+      animStatus.textContent = `Étape 1 : Placement de ${formatSigned(valA, false)} depuis 0`;
+    } else if (animProgress < 1.6) {
+      animStatus.textContent = `Étape 2 : On prend l'opposé de ${formatSigned(valB, true)} → ${formatSigned(oppB, true)}`;
+    } else if (animProgress < 2.6) {
+      if (!isTransformed) setTransformed(true);
+      animStatus.textContent = `Étape 3 : On avance de ${formatSigned(oppB, true)}`;
+    } else {
+      animProgress = 2.6;
+      if (!isTransformed) setTransformed(true);
+      animStatus.textContent = isRevealed
+        ? `Résultat : ${formatSigned(valA - valB, false)}`
+        : `Déplacement terminé ! Quel est le résultat ?`;
+    }
+
+    drawScene();
+
+    if (animProgress < targetProgress) {
+      animRequestId = requestAnimationFrame(stepAnimation);
+    } else {
+      animProgress = targetProgress;
+      drawScene();
+    }
+  }
+
+  // --- Dessin sur le canvas ---
+  function resizeCanvas() {
+    const rect = canvas.parentElement.getBoundingClientRect();
+    const topbarHeight = canvas.parentElement.querySelector('.canvas-topbar').offsetHeight;
+    const dpr = window.devicePixelRatio || 1;
+    canvas.width = rect.width * dpr;
+    canvas.height = (rect.height - topbarHeight) * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    drawScene();
+  }
+
+  window.addEventListener('resize', resizeCanvas);
+
+  function drawScene() {
+    const width = canvas.width / (window.devicePixelRatio || 1);
+    const height = canvas.height / (window.devicePixelRatio || 1);
+    if (width <= 0 || height <= 0) return;
+
+    ctx.clearRect(0, 0, width, height);
+
+    const oppB = Math.round((-valB) * 100) / 100;
+    const result = Math.round((valA - valB) * 100) / 100;
+
+    const points = [0, valA, valA + valB, result];
+    let minVal = Math.min(...points);
+    let maxVal = Math.max(...points);
+    let span = maxVal - minVal;
+
+    if (span < 10) {
+      const center = (minVal + maxVal) / 2;
+      minVal = center - 5;
+      maxVal = center + 5;
+      span = 10;
+    }
+
+    const paddingVal = span * 0.16;
+    const viewMin = minVal - paddingVal;
+    const viewMax = maxVal + paddingVal;
+    const viewSpan = viewMax - viewMin;
+
+    const marginX = 48;
+    const usableWidth = width - 2 * marginX;
+    const axisY = height * 0.70;
+
+    const toX = (v) => marginX + ((v - viewMin) / viewSpan) * usableWidth;
+
+    const rawStep = viewSpan / 12;
+    const mag = Math.pow(10, Math.floor(Math.log10(rawStep)));
+    const norm = rawStep / mag;
+    let majorStep = mag;
+    if (norm > 5) majorStep = 10 * mag;
+    else if (norm > 2) majorStep = 5 * mag;
+    else if (norm > 1) majorStep = 2 * mag;
+
+    const minorStep = majorStep / 5;
+
+    // Graduations secondaires
+    const firstMinor = Math.ceil(viewMin / minorStep) * minorStep;
+    for (let v = firstMinor; v <= viewMax; v += minorStep) {
+      const x = toX(v);
+      ctx.beginPath();
+      ctx.moveTo(x, axisY - 5);
+      ctx.lineTo(x, axisY + 5);
+      ctx.strokeStyle = '#cbd5e1';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+    }
+
+    // Axe principal
+    ctx.beginPath();
+    ctx.moveTo(marginX - 20, axisY);
+    ctx.lineTo(width - marginX + 20, axisY);
+    ctx.strokeStyle = '#334155';
+    ctx.lineWidth = 2.5;
+    ctx.stroke();
+
+    // Flèche droite
+    ctx.beginPath();
+    ctx.moveTo(width - marginX + 25, axisY);
+    ctx.lineTo(width - marginX + 15, axisY - 6);
+    ctx.lineTo(width - marginX + 15, axisY + 6);
+    ctx.closePath();
+    ctx.fillStyle = '#334155';
+    ctx.fill();
+
+    // Graduations principales
+    const firstMajor = Math.ceil(viewMin / majorStep) * majorStep;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'top';
+
+    for (let v = firstMajor; v <= viewMax + 1e-9; v += majorStep) {
+      const cleanV = Math.round(v * 100) / 100;
+      const x = toX(cleanV);
+      const isZero = Math.abs(cleanV) < 1e-9;
+
+      ctx.beginPath();
+      ctx.moveTo(x, axisY - (isZero ? 14 : 9));
+      ctx.lineTo(x, axisY + (isZero ? 14 : 9));
+      ctx.strokeStyle = isZero ? '#0f172a' : '#475569';
+      ctx.lineWidth = isZero ? 3 : 1.8;
+      ctx.stroke();
+
+      ctx.fillStyle = isZero ? '#0f172a' : '#475569';
+      ctx.font = isZero ? '800 15px Segoe UI, sans-serif' : '600 12px Segoe UI, sans-serif';
+      const label = isZero ? '0' : (cleanV > 0 ? `+${cleanV.toLocaleString('fr-FR')}` : `−${Math.abs(cleanV).toLocaleString('fr-FR')}`);
+      ctx.fillText(label, x, axisY + 14);
+    }
+
+    // --- Étape 1 : Vecteur A (de 0 à valA) ---
+    const x0 = toX(0);
+    const p1 = Math.min(1, animProgress);
+    const xA = toX(valA * p1);
+    const yVec1 = axisY - 34;
+
+    drawVector(x0, xA, yVec1, valA >= 0 ? '#2563eb' : '#dc2626', formatSigned(valA, true), false);
+
+    if (p1 >= 1) {
+      drawPointOnAxis(xA, axisY, valA >= 0 ? '#2563eb' : '#dc2626', formatSigned(valA, false), false);
+    }
+
+    // --- Étape 2 & 3 : Retournement et déplacement avec (-b) ---
+    if (animProgress > 1) {
+      const xStartB = toX(valA);
+      const yVec2 = axisY - 78;
+
+      // Ligne pointillée verticale depuis valA
+      ctx.save();
+      ctx.setLineDash([4, 4]);
+      ctx.beginPath();
+      ctx.moveTo(xStartB, axisY);
+      ctx.lineTo(xStartB, yVec2);
+      ctx.strokeStyle = '#94a3b8';
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+      ctx.restore();
+
+      const rotPhase = Math.min(1, (animProgress - 1) / 0.6); // 0 -> 1 entre 1.0 et 1.6
+
+      // Dessin d'une flèche fantôme de b puis arc de retournement violet vers (-b)
+      if (!isTransformed && animProgress < 1.6) {
+        const xGhostEnd = toX(valA + valB);
+        drawVector(xStartB, xGhostEnd, yVec2, 'rgba(100, 116, 139, 0.45)', `b = ${formatSigned(valB, true)}`, true);
+      } else if (isTransformed || animProgress >= 1.6) {
+        // Arc de retournement visible au-dessus de la flèche
+        drawFlipArc(xStartB, yVec2 - 14, rotPhase, formatSigned(oppB, true));
+      }
+
+      // Déplacement final (1.6 -> 2.6)
+      if (animProgress > 1.6) {
+        const p3 = Math.min(1, (animProgress - 1.6) / 1.0);
+        const xEndB = toX(valA + oppB * p3);
+        const oppColor = oppB >= 0 ? '#2563eb' : '#dc2626';
+
+        drawVector(xStartB, xEndB, yVec2, oppColor, `opposé : ${formatSigned(oppB, true)}`, false);
+
+        if (p3 >= 1) {
+          const xFinal = toX(result);
+
+          ctx.save();
+          ctx.setLineDash([4, 4]);
+          ctx.beginPath();
+          ctx.moveTo(xFinal, yVec2);
+          ctx.lineTo(xFinal, axisY);
+          ctx.strokeStyle = '#059669';
+          ctx.lineWidth = 2;
+          ctx.stroke();
+          ctx.restore();
+
+          const finalLabel = isRevealed ? formatSigned(result, false) : '?';
+          drawPointOnAxis(xFinal, axisY, '#059669', finalLabel, true);
+        }
+      }
+    }
+  }
+
+  function drawFlipArc(cx, cy, progress, oppLabel) {
+    ctx.save();
+    ctx.strokeStyle = '#7c3aed';
+    ctx.fillStyle = '#7c3aed';
+    ctx.lineWidth = 2.5;
+
+    const radius = 16;
+    const startAngle = Math.PI * 1.1;
+    const endAngle = Math.PI * 1.9;
+    const curEnd = startAngle + (endAngle - startAngle) * Math.max(0.2, progress);
+
+    ctx.beginPath();
+    ctx.arc(cx, cy, radius, startAngle, curEnd);
+    ctx.stroke();
+
+    // Petite badge "↻ opposé"
+    ctx.font = '700 12px Segoe UI, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'bottom';
+    ctx.fillText(`↻ ${oppLabel}`, cx, cy - radius - 3);
+    ctx.restore();
+  }
+
+  function drawVector(xStart, xEnd, y, color, label, dashed) {
+    const dx = xEnd - xStart;
+    if (Math.abs(dx) < 2) return;
+
+    ctx.save();
+    ctx.strokeStyle = color;
+    ctx.fillStyle = color;
+    ctx.lineWidth = 4;
+    if (dashed) ctx.setLineDash([6, 4]);
+
+    const headLen = Math.min(12, Math.abs(dx) * 0.4);
+    const dir = dx > 0 ? 1 : -1;
+
+    ctx.beginPath();
+    ctx.moveTo(xStart, y);
+    ctx.lineTo(xEnd - dir * headLen, y);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    ctx.beginPath();
+    ctx.moveTo(xEnd, y);
+    ctx.lineTo(xEnd - dir * headLen, y - 6);
+    ctx.lineTo(xEnd - dir * headLen, y + 6);
+    ctx.closePath();
+    ctx.fill();
+
+    const midX = (xStart + xEnd) / 2;
+    ctx.font = '700 13px Segoe UI, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'bottom';
+
+    const textWidth = ctx.measureText(label).width;
+    ctx.fillStyle = 'rgba(255,255,255,0.92)';
+    ctx.fillRect(midX - textWidth / 2 - 4, y - 23, textWidth + 8, 17);
+
+    ctx.fillStyle = color;
+    ctx.fillText(label, midX, y - 6);
+    ctx.restore();
+  }
+
+  function drawPointOnAxis(x, y, color, label, isFinal) {
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(x, y, isFinal ? 8 : 6, 0, Math.PI * 2);
+    ctx.fillStyle = color;
+    ctx.fill();
+    ctx.lineWidth = 2.5;
+    ctx.strokeStyle = '#ffffff';
+    ctx.stroke();
+
+    if (isFinal) {
+      ctx.font = '800 15px Segoe UI, sans-serif';
+      const w = Math.max(44, ctx.measureText(label).width + 16);
+      const boxY = y + 34;
+
+      ctx.fillStyle = isRevealed ? '#059669' : '#f59e0b';
+      ctx.beginPath();
+      ctx.roundRect(x - w / 2, boxY, w, 26, 6);
+      ctx.fill();
+
+      ctx.fillStyle = '#ffffff';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(label, x, boxY + 13);
+    }
+    ctx.restore();
+  }
+
+  // --- Logique de formulation souple de la règle ---
+  function switchRuleTab(tab) {
+    currentTab = tab;
+    document.getElementById('tabGuided').classList.toggle('active', tab === 'guided');
+    document.getElementById('tabFree').classList.toggle('active', tab === 'free');
+    document.getElementById('frameGuided').style.display = tab === 'guided' ? 'block' : 'none';
+    document.getElementById('frameFree').style.display = tab === 'free' ? 'block' : 'none';
+    document.getElementById('ruleFeedback').textContent = '';
+  }
+
+  function checkRule() {
+    const fb = document.getElementById('ruleFeedback');
+
+    if (currentTab === 'guided') {
+      const e1 = document.getElementById('r1');
+      const e2 = document.getElementById('r2');
+      e1.classList.remove('correct', 'wrong');
+      e2.classList.remove('correct', 'wrong');
+
+      if (!e1.value || !e2.value) {
+        fb.style.color = '#d97706';
+        fb.textContent = '⚠️ Choisissez les deux mots de la phrase avec la classe.';
+        return;
+      }
+
+      if (e1.value === 'ok') e1.classList.add('correct');
+      else e1.classList.add('wrong');
+
+      if (e2.value === 'ok') e2.classList.add('correct');
+      else e2.classList.add('wrong');
+
+      if (e1.value === 'ok' && e2.value === 'ok') {
+        fb.style.color = '#059669';
+        fb.textContent = '🎉 Parfait ! « Soustraire un nombre relatif revient à additionner son opposé. »';
+      } else {
+        fb.style.color = '#dc2626';
+        fb.textContent = '🔎 Relisez la transformation en violet : on transforme en ADDITION de l’OPPOSÉ.';
+      }
+    } else {
+      const txt = document.getElementById('freeRuleInput').value.toLowerCase().trim();
+      if (!txt) {
+        fb.style.color = '#d97706';
+        fb.textContent = '✍️ Écrivez la proposition des élèves avant de vérifier.';
+        return;
+      }
+      const hasAdd = txt.includes('addition') || txt.includes('ajout');
+      const hasOpp = txt.includes('oppos');
+
+      if (hasAdd && hasOpp) {
+        fb.style.color = '#059669';
+        fb.textContent = '🎉 Excellente formulation ! Les idées clés (« additionner / ajouter » et « opposé ») sont bien présentes.';
+      } else {
+        fb.style.color = '#amber';
+        fb.style.color = '#d97706';
+        fb.textContent = '💡 Bonne piste ! Vérifiez que la phrase mentionne bien qu’on « additionne (ou ajoute) » l’« opposé ».';
+      }
+    }
+  }
+
+  // Initialisation
+  window.addEventListener('load', () => {
+    resizeCanvas();
+    updateValues(4.5, -7.25, true);
+  });
+</script>
+
+</body>
+</html>
