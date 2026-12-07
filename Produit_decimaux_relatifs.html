@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Produit de deux nombres décimaux relatifs</title>
+  <style>
+    :root {
+      --bg-app: #f1f5f9;
+      --bg-card: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border: #cbd5e1;
+      --blue: #2563eb;
+      --blue-light: #dbeafe;
+      --red: #dc2626;
+      --red-light: #fee2e2;
+      --green: #059669;
+      --green-light: #d1fae5;
+      --amber: #d97706;
+      --amber-light: #fef3c7;
+      --purple: #7c3aed;
+      --purple-light: #ede9fe;
+      --shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100vh;
+      overflow: hidden;
+      background-color: var(--bg-app);
+      color: var(--text-main);
+    }
+
+    .app-shell {
+      display: grid;
+      grid-template-rows: 54px 150px 1fr 168px;
+      gap: 10px;
+      height: 100vh;
+      padding: 10px 14px;
+      max-width: 1600px;
+      margin: 0 auto;
+    }
+
+    /* 1. En-tête */
+    header {
+      background: var(--bg-card);
+      border-radius: 10px;
+      padding: 0 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+
+    header h1 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    /* 2. Zone de contrôle et écriture mathématique */
+    .controls-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1.4fr;
+      gap: 10px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border-radius: 10px;
+      padding: 10px 14px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .num-input-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 4px 0;
+    }
+
+    input[type="number"] {
+      width: 122px;
+      font-size: 1.3rem;
+      font-weight: 700;
+      text-align: center;
+      padding: 4px 8px;
+      border-radius: 8px;
+      border: 2px solid var(--border);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input[type="number"]:focus {
+      border-color: var(--blue);
+    }
+
+    input[type="range"] {
+      width: 100%;
+      cursor: pointer;
+      accent-color: var(--blue);
+    }
+
+    .presets {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 7px;
+      padding: 6px 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-sm {
+      padding: 3px 8px;
+      font-size: 0.78rem;
+      background: #e2e8f0;
+      color: var(--text-main);
+    }
+
+    .btn-sm:hover {
+      background: #cbd5e1;
+    }
+
+    .btn-primary {
+      background: var(--blue);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: #1d4ed8;
+    }
+
+    .btn-purple {
+      background: var(--purple);
+      color: white;
+    }
+
+    .btn-purple:hover {
+      background: #6d28d9;
+    }
+
+    .btn-amber {
+      background: var(--amber);
+      color: white;
+    }
+
+    .btn-amber:hover {
+      background: #b45309;
+    }
+
+    .btn-green {
+      background: var(--green);
+      color: white;
+    }
+
+    .btn-green:hover {
+      background: #047857;
+    }
+
+    .btn-outline {
+      background: white;
+      border: 1.5px solid var(--border);
+      color: var(--text-main);
+    }
+
+    .btn-outline:hover {
+      background: #f8fafc;
+    }
+
+    /* Carte Calcul / Résultat */
+    .equation-box {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 1.5rem;
+      font-weight: 800;
+      background: #f8fafc;
+      border-radius: 8px;
+      padding: 8px;
+      border: 1.5px dashed #94a3b8;
+    }
+
+    .val-pos { color: var(--blue); }
+    .val-neg { color: var(--red); }
+    .val-zero { color: var(--text-main); }
+
+    .sign-mask {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 72px;
+      padding: 2px 8px;
+      border-radius: 8px;
+      background: var(--purple-light);
+      color: var(--purple);
+      font-size: 1.05rem;
+      border: 2px solid #c4b5fd;
+      user-select: none;
+    }
+
+    .result-mask {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 108px;
+      padding: 2px 10px;
+      border-radius: 8px;
+      background: #e2e8f0;
+      color: #475569;
+      font-size: 1.25rem;
+      border: 2px solid #94a3b8;
+      user-select: none;
+    }
+
+    .result-revealed {
+      background: var(--green-light);
+      border-color: var(--green);
+    }
+
+    .calc-actions {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+    }
+
+    /* 3. Zone centrale : Droite graduée animée */
+    .canvas-card {
+      background: var(--bg-card);
+      border-radius: 10px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .canvas-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 16px;
+      border-bottom: 1px solid #e2e8f0;
+      background: #f8fafc;
+    }
+
+    .legend {
+      display: flex;
+      gap: 16px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+    }
+
+    .step-badge {
+      font-size: 0.9rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 20px;
+      background: var(--blue-light);
+      color: var(--blue);
+    }
+
+    #numberLineCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* 4. Zone inférieure : Formulation souple de la règle des signes */
+    .rule-builder {
+      background: var(--bg-card);
+      border-radius: 10px;
+      padding: 10px 16px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: 270px 1fr;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .rule-intro {
+      border-right: 2px solid #e2e8f0;
+      padding-right: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .rule-intro h2 {
+      font-size: 1rem;
+      color: var(--amber);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .rule-intro p {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+
+    .rule-workspace {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .rule-tabs {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .tab-group {
+      display: flex;
+      gap: 6px;
+    }
+
+    .tab-btn {
+      padding: 5px 12px;
+      border-radius: 6px;
+      border: 1.5px solid var(--border);
+      background: #f8fafc;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--text-main);
+      color: white;
+      border-color: var(--text-main);
+    }
+
+    .sentence-frame {
+      background: #fffbeb;
+      border: 1.5px solid #fcd34d;
+      border-radius: 8px;
+      padding: 9px 14px;
+      font-size: 1rem;
+      line-height: 1.6;
+      color: var(--text-main);
+    }
+
+    select.blank {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--blue);
+      background: white;
+      border: 1.5px solid var(--blue);
+      border-radius: 6px;
+      padding: 2px 6px;
+      cursor: pointer;
+      outline: none;
+    }
+
+    select.blank.correct {
+      background: var(--green-light);
+      border-color: var(--green);
+      color: var(--green);
+    }
+
+    select.blank.wrong {
+      background: var(--red-light);
+      border-color: var(--red);
+      color: var(--red);
+    }
+
+    .feedback-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    #ruleFeedback {
+      color: var(--green);
+    }
+  </style>
+</head>
+<body>
+
+<div class="app-shell">
+  <!-- 1. En-tête -->
+  <header>
+    <h1>✖️ Produit de deux nombres décimaux relatifs</h1>
+    <div class="header-actions">
+      <button class="btn btn-outline" id="btnRandomSame" title="Générer deux facteurs de même signe">🎲 Même signe</button>
+      <button class="btn btn-outline" id="btnRandomDiff" title="Générer deux facteurs de signes contraires">🎲 Signes contraires</button>
+      <button class="btn btn-primary" id="btnReplay">▶ Rejouer l'animation</button>
+    </div>
+  </header>
+
+  <!-- 2. Choix des deux facteurs et Affichage du produit -->
+  <section class="controls-grid">
+    <!-- Facteur 1 -->
+    <div class="card">
+      <div class="card-title">
+        <span>1<sup>er</sup> facteur ($a$ : nb de bonds)</span>
+        <span id="badgeA" class="val-pos">Positif (+)</span>
+      </div>
+      <div class="num-input-row">
+        <input type="number" id="inputA" min="-100" max="100" step="0.01" value="3" />
+        <input type="range" id="sliderA" min="-100" max="100" step="0.01" value="3" />
+      </div>
+      <div class="presets">
+        <button class="btn btn-sm" onclick="setVal('A', -4)">-4</button>
+        <button class="btn btn-sm" onclick="setVal('A', -2.5)">-2,5</button>
+        <button class="btn btn-sm" onclick="setVal('A', 3)">+3</button>
+        <button class="btn btn-sm" onclick="setVal('A', 5.5)">+5,5</button>
+      </div>
+    </div>
+
+    <!-- Facteur 2 -->
+    <div class="card">
+      <div class="card-title">
+        <span>2<sup>e</sup> facteur ($b$ : pas du bond)</span>
+        <span id="badgeB" class="val-neg">Négatif (−)</span>
+      </div>
+      <div class="num-input-row">
+        <input type="number" id="inputB" min="-100" max="100" step="0.01" value="-4.2" />
+        <input type="range" id="sliderB" min="-100" max="100" step="0.01" value="-4.2" />
+      </div>
+      <div class="presets">
+        <button class="btn btn-sm" onclick="setVal('B', -6.5)">-6,5</button>
+        <button class="btn btn-sm" onclick="setVal('B', -4.2)">-4,2</button>
+        <button class="btn btn-sm" onclick="setVal('B', 3.5)">+3,5</button>
+        <button class="btn btn-sm" onclick="setVal('B', 8.25)">+8,25</button>
+      </div>
+    </div>
+
+    <!-- Écriture Produit & Masquage -->
+    <div class="card">
+      <div class="card-title">
+        <span>Produit de deux relatifs</span>
+        <span style="font-size:0.75rem; color:#64748b;">Intervalle : [-100 ; +100]</span>
+      </div>
+      <div class="equation-box">
+        <span id="dispA" class="val-pos">(+3)</span>
+        <span>×</span>
+        <span id="dispB" class="val-neg">(−4,2)</span>
+        <span>=</span>
+        <span id="dispSign" class="sign-mask">Signe ?</span>
+        <span id="dispResult" class="result-mask">? (Masqué)</span>
+      </div>
+      <div class="calc-actions">
+        <button class="btn btn-purple" id="btnToggleSign">🔎 Signe seul</button>
+        <button class="btn btn-amber" id="btnToggleResult">👁️ Afficher la réponse</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Animation dynamique sur l'axe gradué -->
+  <section class="canvas-card">
+    <div class="canvas-topbar">
+      <div class="legend">
+        <div class="legend-item"><span class="dot" style="background:#2563eb;"></span> Bond positif (+) : vers la droite →</div>
+        <div class="legend-item"><span class="dot" style="background:#dc2626;"></span> Bond négatif (−) : vers la gauche ←</div>
+        <div class="legend-item"><span class="dot" style="background:#7c3aed;"></span> Inversion de sens (1<sup>er</sup> facteur &lt; 0)</div>
+        <div class="legend-item"><span class="dot" style="background:#059669;"></span> Position finale (Produit)</div>
+      </div>
+      <div class="step-badge" id="animStatus">Animation prête</div>
+    </div>
+    <canvas id="numberLineCanvas"></canvas>
+  </section>
+
+  <!-- 4. Espace Élèves : Formulation souple de la règle des signes -->
+  <section class="rule-builder">
+    <div class="rule-intro">
+      <h2>💡 À vous de formuler la règle !</h2>
+      <p>Observez le sens des bonds et le signe du résultat selon les signes des deux facteurs, puis complétez la règle.</p>
+    </div>
+
+    <div class="rule-workspace">
+      <div class="rule-tabs">
+        <div class="tab-group">
+          <button class="tab-btn active" id="tabSame" onclick="switchRuleTab('same')">Cas 1 : Deux facteurs de MÊME signe</button>
+          <button class="tab-btn" id="tabDiff" onclick="switchRuleTab('diff')">Cas 2 : Deux facteurs de SIGNES CONTRAIRES</button>
+        </div>
+        <button class="btn btn-green btn-sm" onclick="checkRule()">✔ Vérifier la règle</button>
+      </div>
+
+      <!-- Phrase à trous Cas 1 -->
+      <div class="sentence-frame" id="frameSame">
+        Le produit de deux nombres relatifs de <strong>même signe</strong> (tous deux positifs ou tous deux négatifs) est
+        <select class="blank" id="s1">
+          <option value="">-- choisir le signe --</option>
+          <option value="ok">toujours positif (+)</option>
+          <option value="no1">toujours négatif (−)</option>
+          <option value="no2">du signe du plus grand en distance à zéro</option>
+        </select>,
+        et sa distance à zéro est le
+        <select class="blank" id="s2">
+          <option value="">-- choisir le calcul --</option>
+          <option value="ok">produit des deux distances à zéro</option>
+          <option value="no1">somme des deux distances à zéro</option>
+        </select>.
+      </div>
+
+      <!-- Phrase à trous Cas 2 -->
+      <div class="sentence-frame" id="frameDiff" style="display:none;">
+        Le produit de deux nombres relatifs de <strong>signes contraires</strong> (un positif et un négatif) est
+        <select class="blank" id="d1">
+          <option value="">-- choisir le signe --</option>
+          <option value="ok">toujours négatif (−)</option>
+          <option value="no1">toujours positif (+)</option>
+          <option value="no2">du signe du premier facteur</option>
+        </select>,
+        et sa distance à zéro est le
+        <select class="blank" id="d2">
+          <option value="">-- choisir le calcul --</option>
+          <option value="ok">produit des deux distances à zéro</option>
+          <option value="no1">différence des deux distances à zéro</option>
+        </select>.
+      </div>
+
+      <div class="feedback-line">
+        <span id="ruleFeedback"></span>
+        <span style="font-size:0.78rem; color:#64748b;">Astuce : Utilisez « Signe seul » puis « Afficher la réponse » après avoir interrogé la classe.</span>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+  // --- État de l'application ---
+  let valA = 3;
+  let valB = -4.2;
+  let isSignRevealed = false;
+  let isRevealed = false;
+  let currentTab = 'same';
+
+  // État de l'animation :
+  // Si valA >= 0 : progress de 0 à |valA| (chaque unité = 1 bond de taille valB)
+  // Si valA < 0  : 0 -> 0.8 (aperçu du pas b), 0.8 -> 1.4 (retournement de sens), 1.4 -> 1.4 + |valA| (bonds inversés)
+  let animProgress = 0;
+  let animRequestId = null;
+  let lastTimestamp = null;
+
+  // Éléments DOM
+  const inputA = document.getElementById('inputA');
+  const sliderA = document.getElementById('sliderA');
+  const inputB = document.getElementById('inputB');
+  const sliderB = document.getElementById('sliderB');
+
+  const dispA = document.getElementById('dispA');
+  const dispB = document.getElementById('dispB');
+  const dispSign = document.getElementById('dispSign');
+  const dispResult = document.getElementById('dispResult');
+  const badgeA = document.getElementById('badgeA');
+  const badgeB = document.getElementById('badgeB');
+  const btnToggleSign = document.getElementById('btnToggleSign');
+  const btnToggleResult = document.getElementById('btnToggleResult');
+  const animStatus = document.getElementById('animStatus');
+
+  const canvas = document.getElementById('numberLineCanvas');
+  const ctx = canvas.getContext('2d');
+
+  // --- Formatage français ---
+  function formatSigned(n, withParens = true) {
+    const rounded = Math.round(n * 100) / 100;
+    const str = Math.abs(rounded).toLocaleString('fr-FR', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+    if (rounded > 0) return withParens ? `(+${str})` : `+${str}`;
+    if (rounded < 0) return withParens ? `(−${str})` : `−${str}`;
+    return withParens ? `(0)` : `0`;
+  }
+
+  function formatPlain(n) {
+    const rounded = Math.round(n * 100) / 100;
+    return rounded.toLocaleString('fr-FR', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+  }
+
+  function clamp(val) {
+    if (isNaN(val)) return 0;
+    return Math.max(-100, Math.min(100, Math.round(val * 100) / 100));
+  }
+
+  // --- Mise à jour des valeurs ---
+  function updateValues(newA, newB, triggerAnim = true) {
+    valA = clamp(newA);
+    valB = clamp(newB);
+
+    inputA.value = valA;
+    sliderA.value = valA;
+    inputB.value = valB;
+    sliderB.value = valB;
+
+    updateBadge(badgeA, valA);
+    updateBadge(badgeB, valB);
+
+    dispA.textContent = formatSigned(valA, true);
+    dispA.className = valA > 0 ? 'val-pos' : (valA < 0 ? 'val-neg' : 'val-zero');
+
+    dispB.textContent = formatSigned(valB, true);
+    dispB.className = valB > 0 ? 'val-pos' : (valB < 0 ? 'val-neg' : 'val-zero');
+
+    setSignRevealed(false);
+    setRevealed(false);
+
+    if ((valA > 0 && valB > 0) || (valA < 0 && valB < 0)) {
+      switchRuleTab('same', false);
+    } else if ((valA > 0 && valB < 0) || (valA < 0 && valB > 0)) {
+      switchRuleTab('diff', false);
+    }
+
+    if (triggerAnim) {
+      startAnimation();
+    } else {
+      animProgress = getMaxProgress();
+      drawScene();
+    }
+  }
+
+  function updateBadge(el, v) {
+    if (v > 0) {
+      el.textContent = 'Positif (+)';
+      el.className = 'val-pos';
+    } else if (v < 0) {
+      el.textContent = 'Négatif (−)';
+      el.className = 'val-neg';
+    } else {
+      el.textContent = 'Nul (0)';
+      el.className = 'val-zero';
+    }
+  }
+
+  function setVal(which, v) {
+    if (which === 'A') updateValues(v, valB, true);
+    else updateValues(valA, v, true);
+  }
+
+  function setSignRevealed(state) {
+    isSignRevealed = state;
+    const prod = Math.round((valA * valB) * 100) / 100;
+    if (!isSignRevealed) {
+      dispSign.textContent = 'Signe ?';
+    } else if (prod > 0) {
+      dispSign.textContent = 'Signe : +';
+    } else if (prod < 0) {
+      dispSign.textContent = 'Signe : −';
+    } else {
+      dispSign.textContent = 'Nul (0)';
+    }
+  }
+
+  function setRevealed(state) {
+    isRevealed = state;
+    const prod = Math.round((valA * valB) * 100) / 100;
+    if (isRevealed) {
+      setSignRevealed(true);
+      dispResult.textContent = formatSigned(prod, false);
+      dispResult.className = 'result-mask result-revealed ' + (prod > 0 ? 'val-pos' : (prod < 0 ? 'val-neg' : 'val-zero'));
+      btnToggleResult.innerHTML = '🙈 Masquer la réponse';
+    } else {
+      dispResult.textContent = '? (Masqué)';
+      dispResult.className = 'result-mask';
+      btnToggleResult.innerHTML = '👁️ Afficher la réponse';
+    }
+    drawScene();
+  }
+
+  // --- Écouteurs ---
+  inputA.addEventListener('change', () => updateValues(parseFloat(inputA.value), valB, true));
+  sliderA.addEventListener('input', () => updateValues(parseFloat(sliderA.value), valB, false));
+  sliderA.addEventListener('change', () => startAnimation());
+
+  inputB.addEventListener('change', () => updateValues(valA, parseFloat(inputB.value), true));
+  sliderB.addEventListener('input', () => updateValues(valA, parseFloat(sliderB.value), false));
+  sliderB.addEventListener('change', () => startAnimation());
+
+  btnToggleSign.addEventListener('click', () => setSignRevealed(!isSignRevealed));
+  btnToggleResult.addEventListener('click', () => setRevealed(!isRevealed));
+  document.getElementById('btnReplay').addEventListener('click', () => startAnimation());
+
+  document.getElementById('btnRandomSame').addEventListener('click', () => {
+    const sign = Math.random() < 0.5 ? 1 : -1;
+    const a = sign * (Math.floor(Math.random() * 6) + 2);
+    const b = sign * (Math.round((Math.random() * 8 + 1.5) * 10) / 10);
+    updateValues(a, b, true);
+  });
+
+  document.getElementById('btnRandomDiff').addEventListener('click', () => {
+    const signA = Math.random() < 0.5 ? 1 : -1;
+    const a = signA * (Math.floor(Math.random() * 6) + 2);
+    const b = -signA * (Math.round((Math.random() * 8 + 1.5) * 10) / 10);
+    updateValues(a, b, true);
+  });
+
+  // --- Animation dynamique ---
+  function getMaxProgress() {
+    const absA = Math.abs(valA);
+    if (absA === 0) return 1.0;
+    return valA >= 0 ? absA : 1.4 + absA;
+  }
+
+  function startAnimation() {
+    if (animRequestId) cancelAnimationFrame(animRequestId);
+    animProgress = 0;
+    lastTimestamp = null;
+    animRequestId = requestAnimationFrame(stepAnimation);
+  }
+
+  function stepAnimation(timestamp) {
+    if (!lastTimestamp) lastTimestamp = timestamp;
+    const dt = (timestamp - lastTimestamp) / 1000;
+    lastTimestamp = timestamp;
+
+    const maxP = getMaxProgress();
+    const speed = Math.max(1.8, maxP * 0.85);
+    animProgress += dt * speed;
+
+    const prod = Math.round((valA * valB) * 100) / 100;
+
+    if (Math.abs(valA) === 0 || Math.abs(valB) === 0) {
+      animProgress = maxP;
+      animStatus.textContent = `Produit nul : 0`;
+    } else if (valA > 0) {
+      const doneBonds = Math.min(Math.abs(valA), Math.floor(animProgress));
+      animStatus.textContent = `Bonds de ${formatSigned(valB, true)} vers la droite : ${doneBonds} / ${formatPlain(Math.abs(valA))} bond(s)`;
+    } else {
+      if (animProgress < 0.8) {
+        animStatus.textContent = `Pas initial : ${formatSigned(valB, true)}`;
+      } else if (animProgress < 1.4) {
+        animStatus.textContent = `1er facteur négatif (${formatSigned(valA, false)}) → Inversion du sens des bonds !`;
+      } else {
+        const doneBonds = Math.min(Math.abs(valA), Math.floor(animProgress - 1.4));
+        animStatus.textContent = `Bonds inversés de ${formatSigned(-valB, true)} : ${doneBonds} / ${formatPlain(Math.abs(valA))} bond(s)`;
+      }
+    }
+
+    if (animProgress >= maxP) {
+      animProgress = maxP;
+      animStatus.textContent = isRevealed
+        ? `Arrivée en ${formatSigned(prod, false)}`
+        : `Animation terminée ! Quel est le produit ?`;
+    }
+
+    drawScene();
+
+    if (animProgress < maxP) {
+      animRequestId = requestAnimationFrame(stepAnimation);
+    }
+  }
+
+  // --- Dessin de la droite graduée ---
+  function resizeCanvas() {
+    const rect = canvas.parentElement.getBoundingClientRect();
+    const topbarHeight = canvas.parentElement.querySelector('.canvas-topbar').offsetHeight;
+    const dpr = window.devicePixelRatio || 1;
+    canvas.width = rect.width * dpr;
+    canvas.height = (rect.height - topbarHeight) * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    drawScene();
+  }
+
+  window.addEventListener('resize', resizeCanvas);
+
+  function drawScene() {
+    const width = canvas.width / (window.devicePixelRatio || 1);
+    const height = canvas.height / (window.devicePixelRatio || 1);
+    if (width <= 0 || height <= 0) return;
+
+    ctx.clearRect(0, 0, width, height);
+
+    const prod = Math.round((valA * valB) * 100) / 100;
+    const points = [0, valB, -valB, prod];
+    let minVal = Math.min(...points);
+    let maxVal = Math.max(...points);
+    let span = maxVal - minVal;
+
+    if (span < 10) {
+      const center = (minVal + maxVal) / 2;
+      minVal = center - 5;
+      maxVal = center + 5;
+      span = 10;
+    }
+
+    const paddingVal = span * 0.16;
+    const viewMin = minVal - paddingVal;
+    const viewMax = maxVal + paddingVal;
+    const viewSpan = viewMax - viewMin;
+
+    const marginX = 48;
+    const usableWidth = width - 2 * marginX;
+    const axisY = height * 0.72;
+
+    const toX = (v) => marginX + ((v - viewMin) / viewSpan) * usableWidth;
+
+    const rawStep = viewSpan / 12;
+    const mag = Math.pow(10, Math.floor(Math.log10(rawStep)));
+    const norm = rawStep / mag;
+    let majorStep = mag;
+    if (norm > 5) majorStep = 10 * mag;
+    else if (norm > 2) majorStep = 5 * mag;
+    else if (norm > 1) majorStep = 2 * mag;
+
+    const minorStep = majorStep / 5;
+
+    // Graduations secondaires
+    const firstMinor = Math.ceil(viewMin / minorStep) * minorStep;
+    for (let v = firstMinor; v <= viewMax; v += minorStep) {
+      const x = toX(v);
+      ctx.beginPath();
+      ctx.moveTo(x, axisY - 5);
+      ctx.lineTo(x, axisY + 5);
+      ctx.strokeStyle = '#cbd5e1';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+    }
+
+    // Axe principal
+    ctx.beginPath();
+    ctx.moveTo(marginX - 20, axisY);
+    ctx.lineTo(width - marginX + 20, axisY);
+    ctx.strokeStyle = '#334155';
+    ctx.lineWidth = 2.5;
+    ctx.stroke();
+
+    // Flèche droite de l'axe
+    ctx.beginPath();
+    ctx.moveTo(width - marginX + 25, axisY);
+    ctx.lineTo(width - marginX + 15, axisY - 6);
+    ctx.lineTo(width - marginX + 15, axisY + 6);
+    ctx.closePath();
+    ctx.fillStyle = '#334155';
+    ctx.fill();
+
+    // Graduations principales
+    const firstMajor = Math.ceil(viewMin / majorStep) * majorStep;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'top';
+
+    for (let v = firstMajor; v <= viewMax + 1e-9; v += majorStep) {
+      const cleanV = Math.round(v * 100) / 100;
+      const x = toX(cleanV);
+      const isZero = Math.abs(cleanV) < 1e-9;
+
+      ctx.beginPath();
+      ctx.moveTo(x, axisY - (isZero ? 14 : 9));
+      ctx.lineTo(x, axisY + (isZero ? 14 : 9));
+      ctx.strokeStyle = isZero ? '#0f172a' : '#475569';
+      ctx.lineWidth = isZero ? 3 : 1.8;
+      ctx.stroke();
+
+      ctx.fillStyle = isZero ? '#0f172a' : '#475569';
+      ctx.font = isZero ? '800 15px Segoe UI, sans-serif' : '600 12px Segoe UI, sans-serif';
+      const label = isZero ? '0' : (cleanV > 0 ? `+${formatPlain(cleanV)}` : `−${formatPlain(Math.abs(cleanV))}`);
+      ctx.fillText(label, x, axisY + 14);
+    }
+
+    if (Math.abs(valA) === 0 || Math.abs(valB) === 0) {
+      drawPointOnAxis(toX(0), axisY, '#059669', isRevealed ? '0' : '?', true);
+      return;
+    }
+
+    const absA = Math.abs(valA);
+    const stepSize = valA >= 0 ? valB : -valB;
+    const bondColor = stepSize >= 0 ? '#2563eb' : '#dc2626';
+
+    // Si valA < 0 : montrer d'abord l'orientation initiale de valB puis l'arc d'inversion violet
+    if (valA < 0 && animProgress < 1.4) {
+      const initColor = valB >= 0 ? '#2563eb' : '#dc2626';
+      drawBondArc(toX(0), toX(valB), axisY, initColor, formatSigned(valB, true), true);
+
+      const flipPhase = Math.max(0, Math.min(1, (animProgress - 0.8) / 0.6));
+      if (flipPhase > 0) {
+        drawFlipArc(toX(0), axisY - 58, flipPhase);
+      }
+      return;
+    }
+
+    const activeBondSpan = valA >= 0 ? animProgress : Math.max(0, animProgress - 1.4);
+    const fullBonds = Math.min(Math.floor(absA), Math.floor(activeBondSpan));
+    const partialBond = activeBondSpan < absA ? (activeBondSpan - Math.floor(activeBondSpan)) : 0;
+
+    // Dessin des bonds complets
+    for (let i = 0; i < fullBonds; i++) {
+      const startV = i * stepSize;
+      const endV = (i + 1) * stepSize;
+      const showLabel = fullBonds <= 6 ? formatSigned(stepSize, true) : (i === fullBonds - 1 ? `${fullBonds}× ${formatSigned(stepSize, true)}` : '');
+      drawBondArc(toX(startV), toX(endV), axisY, bondColor, showLabel, false);
+    }
+
+    // Dessin du bond partiel en cours
+    if (fullBonds < absA && partialBond > 0) {
+      const startV = fullBonds * stepSize;
+      const endV = (fullBonds + partialBond) * stepSize;
+      drawBondArc(toX(startV), toX(endV), axisY, bondColor, formatSigned(stepSize, true), false);
+    }
+
+    // Point d'arrivée final quand l'animation est complète
+    if (activeBondSpan >= absA - 1e-6) {
+      const xFinal = toX(prod);
+      const labelFinal = isRevealed ? formatSigned(prod, false) : (isSignRevealed ? (prod > 0 ? '+ ?' : '− ?') : '?');
+      drawPointOnAxis(xFinal, axisY, '#059669', labelFinal, true);
+    }
+  }
+
+  function drawBondArc(x1, x2, axisY, color, label, dashed) {
+    const dx = x2 - x1;
+    if (Math.abs(dx) < 2) return;
+
+    const midX = (x1 + x2) / 2;
+    const arcHeight = Math.min(68, Math.max(28, Math.abs(dx) * 0.42));
+    const peakY = axisY - arcHeight;
+
+    ctx.save();
+    ctx.strokeStyle = color;
+    ctx.fillStyle = color;
+    ctx.lineWidth = 3;
+    if (dashed) ctx.setLineDash([6, 4]);
+
+    ctx.beginPath();
+    ctx.moveTo(x1, axisY);
+    ctx.quadraticCurveTo(midX, peakY * 1.15 - axisY * 0.15, x2, axisY);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    // Petite flèche à l'arrivée du bond
+    const dir = dx > 0 ? 1 : -1;
+    ctx.beginPath();
+    ctx.moveTo(x2, axisY);
+    ctx.lineTo(x2 - dir * 8, axisY - 8);
+    ctx.lineTo(x2 - dir * 2, axisY - 12);
+    ctx.closePath();
+    ctx.fill();
+
+    if (label) {
+      ctx.font = '700 12px Segoe UI, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'bottom';
+      const w = ctx.measureText(label).width;
+      const labelY = axisY - arcHeight * 0.82 - 4;
+      ctx.fillStyle = 'rgba(255,255,255,0.9)';
+      ctx.fillRect(midX - w / 2 - 4, labelY - 15, w + 8, 16);
+      ctx.fillStyle = color;
+      ctx.fillText(label, midX, labelY);
+    }
+
+    ctx.restore();
+  }
+
+  function drawFlipArc(cx, cy, progress) {
+    ctx.save();
+    ctx.strokeStyle = '#7c3aed';
+    ctx.fillStyle = '#7c3aed';
+    ctx.lineWidth = 3;
+
+    const radius = 22;
+    const startAngle = Math.PI * 1.15;
+    const endAngle = Math.PI * 1.85;
+    const curEnd = startAngle + (endAngle - startAngle) * Math.max(0.25, progress);
+
+    ctx.beginPath();
+    ctx.arc(cx, cy, radius, startAngle, curEnd);
+    ctx.stroke();
+
+    ctx.font = '700 13px Segoe UI, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'bottom';
+    ctx.fillText('↻ Sens inversé', cx, cy - radius - 4);
+    ctx.restore();
+  }
+
+  function drawPointOnAxis(x, y, color, label, isFinal) {
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(x, y, isFinal ? 8 : 6, 0, Math.PI * 2);
+    ctx.fillStyle = color;
+    ctx.fill();
+    ctx.lineWidth = 2.5;
+    ctx.strokeStyle = '#ffffff';
+    ctx.stroke();
+
+    if (isFinal) {
+      ctx.font = '800 15px Segoe UI, sans-serif';
+      const w = Math.max(46, ctx.measureText(label).width + 16);
+      const boxY = y + 34;
+
+      ctx.fillStyle = isRevealed ? '#059669' : '#f59e0b';
+      ctx.beginPath();
+      ctx.roundRect(x - w / 2, boxY, w, 26, 6);
+      ctx.fill();
+
+      ctx.fillStyle = '#ffffff';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(label, x, boxY + 13);
+    }
+    ctx.restore();
+  }
+
+  // --- Formulation souple de la règle des signes ---
+  function switchRuleTab(tab, clearMsg = true) {
+    currentTab = tab;
+    document.getElementById('tabSame').classList.toggle('active', tab === 'same');
+    document.getElementById('tabDiff').classList.toggle('active', tab === 'diff');
+    document.getElementById('frameSame').style.display = tab === 'same' ? 'block' : 'none';
+    document.getElementById('frameDiff').style.display = tab === 'diff' ? 'block' : 'none';
+    if (clearMsg) document.getElementById('ruleFeedback').textContent = '';
+  }
+
+  function checkRule() {
+    const ids = currentTab === 'same' ? ['s1', 's2'] : ['d1', 'd2'];
+    let allOk = true;
+    let empty = false;
+
+    ids.forEach(id => {
+      const el = document.getElementById(id);
+      el.classList.remove('correct', 'wrong');
+      if (!el.value) {
+        empty = true;
+        allOk = false;
+      } else if (el.value === 'ok') {
+        el.classList.add('correct');
+      } else {
+        el.classList.add('wrong');
+        allOk = false;
+      }
+    });
+
+    const fb = document.getElementById('ruleFeedback');
+    if (empty) {
+      fb.style.color = '#d97706';
+      fb.textContent = '⚠️ Complétez les deux menus déroulants avec la classe.';
+    } else if (allOk) {
+      fb.style.color = '#059669';
+      fb.textContent = '🎉 Bravo ! La règle des signes est bien formulée.';
+    } else {
+      fb.style.color = '#dc2626';
+      fb.textContent = '🔎 Observez le sens final des bonds sur la droite graduée pour corriger.';
+    }
+  }
+
+  // Initialisation
+  window.addEventListener('load', () => {
+    resizeCanvas();
+    updateValues(3, -4.2, true);
+  });
+</script>
+
+</body>
+</html>
